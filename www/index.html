@@ -1,11 +1,156 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>AMZ APK BUILDER</title>
+<style>
+:root{--bg:#090817;--panel:#15132a;--panel2:#1d1a38;--line:#34305b;--purple:#9b6cff;--blue:#42c7ff;--text:#f7f4ff;--muted:#aaa5c5;--green:#55e6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#29205b 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;border-bottom:1px solid #292544;background:#0c0a1bdc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 0 25px #8c63ff66}
+h1{font-size:19px;margin:0;letter-spacing:1px}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+.wrap{max-width:900px;margin:auto;padding:17px 14px 35px}.badge{display:inline-block;font-size:10px;color:#c9b6ff;border:1px solid #66529d;padding:6px 9px;border-radius:20px;margin:17px 0 10px}
+h2{font-size:22px;margin:4px 0 7px}.intro{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+.card{background:linear-gradient(145deg,#191631,#111024);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 10px 28px #0003}
+label{display:block;font-size:12px;color:#c9c3e5;margin:0 0 8px}
+input,textarea,select{width:100%;background:#0c0b1b;color:var(--text);border:1px solid #39345f;border-radius:11px;padding:12px;font:14px Arial;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b6cff22}
+textarea{min-height:105px;resize:vertical;line-height:1.5}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}
+button{border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;color:#fff;background:#30294f}
+.primary{background:linear-gradient(100deg,#8955f5,#397fe9);box-shadow:0 7px 20px #7554ed44}
+.secondary{border:1px solid #48406e;background:#211d3c}.green{background:linear-gradient(100deg,#1caa7a,#238dcb)}
+button:disabled{opacity:.5;cursor:wait}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.status{font-size:12px;color:var(--muted);padding:9px 2px;min-height:30px}.status.ok{color:var(--green)}.status.err{color:#ff8f9e}
+.tabs{display:flex;gap:8px;margin:15px 0}.tab{flex:1}.tab.active{background:linear-gradient(100deg,#8955f5,#397fe9)}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:12px;max-height:300px;overflow:auto;background:#090817;border:1px solid #292544;border-radius:12px;padding:12px;min-height:80px}
+iframe{width:100%;height:420px;background:white;border:1px solid #39345f;border-radius:12px}
+.hidden{display:none!important}.smalltitle{font-size:14px;margin:0 0 12px}.foot{text-align:center;color:#797493;font-size:10px;padding:20px}
+@media(min-width:700px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0}}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<header><div class="brand"><div class="logo">AMZ</div><div><h1>AMZ APK BUILDER</h1><div class="sub">AI APP GENERATOR • V1.0</div></div></div></header>
+<main class="wrap">
+<div class="badge">✦ CREATE YOUR OWN APP</div>
+<h2>Bikin aplikasi dari ide kamu.</h2>
+<p class="intro">Tulis aplikasi yang kamu inginkan. AI akan membantu membuat kode HTML, lalu kamu bisa melihat preview dan mengunduh file-nya.</p>
+
+<section class="card">
+  <label for="apiKey">GEMINI API KEY</label>
+  <input id="apiKey" type="password" placeholder="Tempel API key Gemini di sini" autocomplete="off">
+  <div class="hint">Key hanya disimpan sementara selama halaman ini terbuka. Jangan bagikan file yang sudah berisi API key. Untuk aplikasi publik, API key harus dipindahkan ke server pribadi.</div>
+  <div class="row" style="margin-top:11px">
+    <select id="model"><option value="gemini-3.8-flash">Gemini 3.8 Flash</option></select>
+    <button class="secondary" id="clearKey">Hapus Key</button>
+  </div>
+</section>
+
+<div class="tabs">
+ <button class="tab active" id="buildTab">✦ Buat Aplikasi</button>
+ <button class="tab" id="previewTab">▣ Preview</button>
+</div>
+
+<section id="builder">
+ <div class="card">
+  <label for="appName">NAMA APLIKASI</label>
+  <input id="appName" placeholder="Contoh: Aplikasi Kas Putzz" value="Aplikasi Baru">
+  <label for="idea" style="margin-top:14px">JELASKAN APLIKASI YANG KAMU MAU</label>
+  <textarea id="idea" placeholder="Contoh: Buat aplikasi catatan keuangan dengan dashboard, tambah pemasukan, pengeluaran, saldo otomatis, riwayat transaksi, tema ungu 3D..."></textarea>
+  <div class="row" style="margin-top:12px">
+   <button class="primary" id="generate">⚡ GENERATE DENGAN AI</button>
+   <button class="secondary" id="reset">Reset</button>
+  </div>
+  <div id="status" class="status">Siap. Masukkan API key dan ide aplikasi kamu.</div>
+ </div>
+ <div class="card">
+  <h3 class="smalltitle">HASIL KODE AI</h3>
+  <div id="result">Kode aplikasi yang dibuat AI akan muncul di sini.</div>
+  <div class="row" style="margin-top:11px">
+   <button class="green" id="download" disabled>⬇ Download HTML</button>
+   <button class="secondary" id="showPreview" disabled>Lihat Preview</button>
+  </div>
+ </div>
+</section>
+
+<section id="preview" class="hidden">
+ <div class="card">
+  <h3 class="smalltitle">LIVE PREVIEW</h3>
+  <iframe id="frame" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+  <div class="hint">Preview menjalankan HTML yang dihasilkan AI. Beberapa fitur yang membutuhkan kamera, lokasi, server, atau izin Android mungkin tidak berjalan di preview browser.</div>
+  <button class="secondary" id="backBuild" style="width:100%;margin-top:12px">← Kembali ke Builder</button>
+ </div>
+</section>
+<div class="foot">AMZ APK BUILDER • Dibuat untuk membantu membuat proyek HTML dari HP</div>
+</main>
+<script>
+let generatedHTML = "";
+let previousId = null;
+const $ = id => document.getElementById(id);
+function status(msg,type=""){ $("status").textContent=msg; $("status").className="status "+type; }
+function switchTab(which){
+  $("builder").classList.toggle("hidden",which!=="build");
+  $("preview").classList.toggle("hidden",which!=="preview");
+  $("buildTab").classList.toggle("active",which==="build");
+  $("previewTab").classList.toggle("active",which==="preview");
+}
+$("buildTab").onclick=()=>switchTab("build");
+$("previewTab").onclick=()=>{if(generatedHTML){$("frame").srcdoc=generatedHTML;switchTab("preview")}};
+$("showPreview").onclick=()=>{if(generatedHTML){$("frame").srcdoc=generatedHTML;switchTab("preview")}};
+$("backBuild").onclick=()=>switchTab("build");
+$("clearKey").onclick=()=>{$("apiKey").value="";status("API key dihapus dari kolom.")};
+$("reset").onclick=()=>{$("idea").value="";$("appName").value="Aplikasi Baru";generatedHTML="";previousId=null;$("result").textContent="Kode aplikasi yang dibuat AI akan muncul di sini.";$("download").disabled=true;$("showPreview").disabled=true;status("Form direset.")};
+
+function extractText(data){
+  if(data.output_text) return data.output_text;
+  const out=[];
+  for(const step of (data.steps||[])){
+    if(step.type==="model_output"){
+      for(const part of (step.content||[])) if(part.type==="text" && part.text) out.push(part.text);
+    }
+  }
+  return out.join("\n");
+}
+function cleanCode(text){
+  return text.replace(/^```(?:html)?\s*/i,"").replace(/\s*```$/,"").trim();
+}
+$("generate").onclick=async()=>{
+ const key=$("apiKey").value.trim(), idea=$("idea").value.trim(), name=$("appName").value.trim()||"Aplikasi Baru";
+ if(!key){status("Masukkan Gemini API key terlebih dahulu.","err");return}
+ if(!idea){status("Tulis ide aplikasi yang ingin dibuat.","err");return}
+ const btn=$("generate");btn.disabled=true;btn.textContent="⏳ AI SEDANG MEMBUAT...";
+ status("Menghubungkan ke Gemini AI... tunggu sebentar.");
+ const instruction=`Kamu adalah AMZ APK BUILDER, asisten pembuat aplikasi web mobile. Buat satu file HTML lengkap untuk aplikasi bernama "${name}". Ide dan kebutuhan pengguna: ${idea}
+Aturan: keluarkan HANYA kode HTML lengkap mulai <!DOCTYPE html> sampai </html>, tanpa markdown dan tanpa penjelasan. Gabungkan CSS dan JavaScript di dalam file. Desain mobile-first, responsif, modern dan rapi. Buat tombol dan fitur yang diminta benar-benar berfungsi sejauh bisa dilakukan di browser. Jangan mengaku bisa menghasilkan APK native dari HTML. Jika fitur memerlukan backend/API/izin Android, buat penjelasan atau fallback yang jujur di dalam aplikasi. Jangan menyisipkan API key.`;
+ try{
+   const body={model:$("model").value,input:instruction};
+   if(previousId) body.previous_interaction_id=previousId;
+   const res=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","x-goog-api-key":key},
+     body:JSON.stringify(body)
+   });
+   const data=await res.json();
+   if(!res.ok) throw new Error(data.error?.message||"Permintaan AI gagal. Periksa API key dan koneksi internet.");
+   const answer=extractText(data);
+   if(!answer) throw new Error("AI tidak mengirimkan kode. Coba lagi dengan deskripsi lebih sederhana.");
+   previousId=data.id||previousId;
+   generatedHTML=cleanCode(answer);
+   $("result").textContent=generatedHTML;
+   $("download").disabled=false;$("showPreview").disabled=false;
+   status("Berhasil! Kode HTML sudah dibuat oleh Gemini AI.","ok");
+ }catch(err){status(err.message,"err")}
+ finally{btn.disabled=false;btn.textContent="⚡ GENERATE DENGAN AI"}
+};
+$("download").onclick=()=>{
+ if(!generatedHTML)return;
+ const blob=new Blob([generatedHTML],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=(($("appName").value||"aplikasi").trim().replace(/[^a-z0-9_-]/gi,"_"))+".html";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+};
+</script>
 </body>
 </html>
